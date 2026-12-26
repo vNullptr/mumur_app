@@ -6,6 +6,8 @@
 package com.emsi.murmur;
 
 import android.Manifest;
+import android.animation.ObjectAnimator;
+import android.animation.PropertyValuesHolder;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.graphics.Color;
@@ -35,6 +37,7 @@ import androidx.core.view.WindowInsetsCompat;
 import com.emsi.murmur.data.AppDatabase;
 import com.emsi.murmur.data.Note;
 import com.emsi.murmur.ui.Categories;
+import com.emsi.murmur.ui.WaveformView;
 
 import java.io.File;
 import java.io.IOException;
@@ -46,6 +49,7 @@ public class RecordActivity extends AppCompatActivity {
     private static final int MAX_DURATION_MS = 3 * 60 * 1000;
     private static final int TICK_MS = 60;
     private static final int PERMISSION_REQUEST = 1;
+    private static final int PULSE_DURATION_MS = 1200;
 
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final Runnable tick = new Runnable() {
@@ -71,6 +75,9 @@ public class RecordActivity extends AppCompatActivity {
     private View analysingState;
     private View reviewState;
     private TextView timerText;
+    private WaveformView waveform;
+    private View pulseView;
+    private ObjectAnimator pulseAnimator;
     private ImageButton pauseButton;
     private EditText titleField;
     private RadioGroup categoryGroup;
@@ -101,6 +108,7 @@ public class RecordActivity extends AppCompatActivity {
     protected void onDestroy() {
         super.onDestroy();
         handler.removeCallbacks(tick);
+        stopPulse();
         if (!saved && audioFile != null) {
             audioFile.delete();
         }
@@ -133,6 +141,7 @@ public class RecordActivity extends AppCompatActivity {
         analysingState = findViewById(R.id.analysing_state);
         reviewState = findViewById(R.id.review_state);
         timerText = findViewById(R.id.timer);
+        waveform = findViewById(R.id.waveform);
         pauseButton = findViewById(R.id.pause_button);
         titleField = findViewById(R.id.title_field);
         categoryGroup = findViewById(R.id.category_group);
@@ -143,6 +152,34 @@ public class RecordActivity extends AppCompatActivity {
         for (View view : states) {
             view.setVisibility(view == state ? View.VISIBLE : View.GONE);
         }
+        if (state == recordingState) {
+            startPulse(findViewById(R.id.recording_pulse));
+        } else if (state == analysingState) {
+            startPulse(findViewById(R.id.analysing_pulse));
+        } else {
+            stopPulse();
+        }
+    }
+
+    private void startPulse(View pulse) {
+        stopPulse();
+        pulseView = pulse;
+        pulseAnimator = ObjectAnimator.ofPropertyValuesHolder(pulse,
+                PropertyValuesHolder.ofFloat(View.SCALE_X, 0.6f, 1f),
+                PropertyValuesHolder.ofFloat(View.SCALE_Y, 0.6f, 1f),
+                PropertyValuesHolder.ofFloat(View.ALPHA, 1f, 0f));
+        pulseAnimator.setDuration(PULSE_DURATION_MS);
+        pulseAnimator.setRepeatCount(ObjectAnimator.INFINITE);
+        pulseAnimator.start();
+    }
+
+    private void stopPulse() {
+        if (pulseAnimator == null) {
+            return;
+        }
+        pulseAnimator.cancel();
+        pulseAnimator = null;
+        pulseView.setAlpha(0f);
     }
 
     private void selectCategory(String category) {
@@ -199,6 +236,7 @@ public class RecordActivity extends AppCompatActivity {
         elapsedMs = 0;
         lastTickAt = SystemClock.elapsedRealtime();
         timerText.setText(Note.formatDuration(0));
+        waveform.clear();
         pauseButton.setImageResource(R.drawable.ic_pause);
         pauseButton.setContentDescription(getString(R.string.pause));
         showState(recordingState);
@@ -209,6 +247,7 @@ public class RecordActivity extends AppCompatActivity {
         long now = SystemClock.elapsedRealtime();
         if (!paused) {
             elapsedMs += now - lastTickAt;
+            waveform.addAmplitude(recorder.getMaxAmplitude());
         }
         lastTickAt = now;
         timerText.setText(Note.formatDuration(elapsedMs));
@@ -220,10 +259,12 @@ public class RecordActivity extends AppCompatActivity {
     private void togglePause() {
         if (paused) {
             recorder.resume();
+            startPulse(findViewById(R.id.recording_pulse));
             pauseButton.setImageResource(R.drawable.ic_pause);
             pauseButton.setContentDescription(getString(R.string.pause));
         } else {
             recorder.pause();
+            stopPulse();
             pauseButton.setImageResource(R.drawable.ic_play);
             pauseButton.setContentDescription(getString(R.string.resume));
         }

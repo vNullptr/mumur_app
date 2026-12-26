@@ -16,6 +16,8 @@
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
         android:paddingStart="8dp"
+        app:logo="@drawable/ic_logo"
+        app:titleMarginStart="12dp"
         app:title="@string/app_name"
         app:titleTextColor="@color/text_primary"
         app:titleTextAppearance="@style/TextAppearance.Murmur.Title" />
@@ -89,10 +91,11 @@
             android:paddingHorizontal="28dp"
             android:text="@string/new_note"
             android:textSize="16sp"
-            app:cornerRadius="28dp"
+            app:cornerRadius="18dp"
             app:icon="@drawable/ic_mic"
             app:iconGravity="textStart"
             app:iconPadding="10dp"
+            app:iconSize="22dp"
             app:iconTint="@color/background" />
     </FrameLayout>
 

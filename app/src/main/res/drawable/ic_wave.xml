@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+ Projet : Murmur
+ Fichier : ic_wave.xml
+ Description : Symbole des ondes sonores
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:pathData="M3,10v4M6.5,7v10M10,4v16M13.5,6v12M17,8.5v7M20.5,10.5v3"
+        android:strokeColor="@color/background"
+        android:strokeLineCap="round"
+        android:strokeWidth="1.6" />
+</vector>

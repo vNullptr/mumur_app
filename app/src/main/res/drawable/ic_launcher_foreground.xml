@@ -11,17 +11,17 @@
     android:viewportHeight="108">
     <path
         android:fillColor="@color/background"
-        android:pathData="M29,47h6v14h-6z" />
+        android:pathData="M24.5,45h7v18h-7z" />
     <path
         android:fillColor="@color/background"
-        android:pathData="M40,39h6v30h-6z" />
+        android:pathData="M37.5,35h7v38h-7z" />
     <path
         android:fillColor="@color/background"
-        android:pathData="M51,31h6v46h-6z" />
+        android:pathData="M50.5,25h7v58h-7z" />
     <path
         android:fillColor="@color/background"
-        android:pathData="M62,41h6v26h-6z" />
+        android:pathData="M63.5,37h7v34h-7z" />
     <path
         android:fillColor="@color/background"
-        android:pathData="M73,48h6v12h-6z" />
+        android:pathData="M76.5,46h7v16h-7z" />
 </vector>

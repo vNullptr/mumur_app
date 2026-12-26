@@ -4,6 +4,7 @@
  Fichier : bg_mic_button.xml
  Description : Fond rond du bouton micro
 -->
-<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="oval">
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
     <solid android:color="@color/accent" />
+    <corners android:radius="28dp" />
 </shape>

@@ -24,11 +24,13 @@
         <ImageButton
             android:id="@+id/mic_button"
             android:layout_width="96dp"
-            android:layout_height="96dp"
-            android:background="@drawable/bg_mic_button"
+            android:layout_height="150dp"
+            android:background="@drawable/bg_capsule"
             android:contentDescription="@string/start_recording"
-            android:src="@drawable/ic_mic"
-            app:tint="@color/background" />
+            android:paddingHorizontal="26dp"
+            android:paddingVertical="55dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_wave" />
 
         <TextView
             android:layout_width="wrap_content"
@@ -78,12 +80,13 @@
                 android:layout_height="64dp"
                 android:background="@drawable/bg_control_button"
                 android:contentDescription="@string/pause"
+                android:padding="20dp"
                 android:src="@drawable/ic_pause"
                 app:tint="@color/text_primary" />
 
             <FrameLayout
-                android:layout_width="140dp"
-                android:layout_height="140dp"
+                android:layout_width="130dp"
+                android:layout_height="190dp"
                 android:layout_marginStart="16dp">
 
                 <View
@@ -94,11 +97,13 @@
 
                 <ImageButton
                     android:id="@+id/stop_button"
-                    android:layout_width="88dp"
-                    android:layout_height="88dp"
+                    android:layout_width="84dp"
+                    android:layout_height="132dp"
                     android:layout_gravity="center"
-                    android:background="@drawable/bg_mic_button"
+                    android:background="@drawable/bg_capsule"
                     android:contentDescription="@string/stop"
+                    android:paddingHorizontal="26dp"
+                    android:paddingVertical="49dp"
                     android:src="@drawable/ic_stop"
                     app:tint="@color/background" />
             </FrameLayout>
@@ -118,8 +123,8 @@
         app:layout_constraintTop_toTopOf="parent">
 
         <FrameLayout
-            android:layout_width="160dp"
-            android:layout_height="160dp">
+            android:layout_width="140dp"
+            android:layout_height="210dp">
 
             <View
                 android:id="@+id/analysing_pulse"
@@ -129,13 +134,13 @@
 
             <ImageView
                 android:layout_width="96dp"
-                android:layout_height="96dp"
+                android:layout_height="150dp"
                 android:layout_gravity="center"
-                android:background="@drawable/bg_mic_button"
+                android:background="@drawable/bg_capsule"
                 android:contentDescription="@null"
-                android:padding="28dp"
-                android:src="@drawable/ic_mic"
-                app:tint="@color/background" />
+                android:paddingHorizontal="26dp"
+                android:paddingVertical="55dp"
+                android:src="@drawable/ic_wave" />
         </FrameLayout>
 
         <TextView
@@ -198,32 +203,32 @@
             android:orientation="vertical">
 
             <RadioButton
+                style="@style/Widget.Murmur.CategoryCard"
                 android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:text="@string/category_course"
-                android:textColor="@color/text_primary"
-                android:textSize="16sp" />
+                android:layout_height="56dp"
+                android:layout_marginBottom="10dp"
+                android:text="@string/category_course" />
 
             <RadioButton
+                style="@style/Widget.Murmur.CategoryCard"
                 android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:text="@string/category_meeting"
-                android:textColor="@color/text_primary"
-                android:textSize="16sp" />
+                android:layout_height="56dp"
+                android:layout_marginBottom="10dp"
+                android:text="@string/category_meeting" />
 
             <RadioButton
+                style="@style/Widget.Murmur.CategoryCard"
                 android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:text="@string/category_idea"
-                android:textColor="@color/text_primary"
-                android:textSize="16sp" />
+                android:layout_height="56dp"
+                android:layout_marginBottom="10dp"
+                android:text="@string/category_idea" />
 
             <RadioButton
+                style="@style/Widget.Murmur.CategoryCard"
                 android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:text="@string/category_personal"
-                android:textColor="@color/text_primary"
-                android:textSize="16sp" />
+                android:layout_height="56dp"
+                android:layout_marginBottom="10dp"
+                android:text="@string/category_personal" />
         </RadioGroup>
 
         <View

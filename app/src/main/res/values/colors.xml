@@ -17,5 +17,6 @@
     <color name="highlight">#66B7AEFF</color>
     <color name="pulse">#267C6CF0</color>
     <color name="tint">#7C6CF0</color>
-    <color name="border">#ECEAE4</color>
+    <color name="border">#DAD7CE</color>
+    <color name="soft">#F1EFEA</color>
 </resources>

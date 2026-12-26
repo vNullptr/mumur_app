@@ -4,7 +4,6 @@
  Fichier : bg_pulse.xml
  Description : Cercle de pulsation derriere le micro
 -->
-<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="oval">
     <solid android:color="@color/pulse" />
-    <corners android:radius="100dp" />
 </shape>

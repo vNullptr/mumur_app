@@ -16,10 +16,14 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.SystemClock;
+import android.transition.ChangeBounds;
+import android.transition.Fade;
+import android.transition.TransitionManager;
+import android.transition.TransitionSet;
 import android.view.View;
+import android.view.animation.DecelerateInterpolator;
 import android.widget.EditText;
 import android.widget.ImageButton;
-import android.widget.RadioGroup;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -27,6 +31,8 @@ import androidx.activity.EdgeToEdge;
 import androidx.activity.SystemBarStyle;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.constraintlayout.widget.ConstraintLayout;
+import androidx.constraintlayout.widget.ConstraintSet;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 import androidx.core.graphics.Insets;
@@ -38,7 +44,7 @@ import com.emsi.murmur.data.Note;
 import com.android.volley.VolleyError;
 import com.emsi.murmur.network.AnalysisService;
 import com.emsi.murmur.network.NoteAnalysis;
-import com.emsi.murmur.ui.Categories;
+import com.emsi.murmur.ui.CategoryPicker;
 import com.emsi.murmur.ui.WaveformView;
 
 import java.io.File;
@@ -47,6 +53,7 @@ import java.io.IOException;
 public class RecordActivity extends AppCompatActivity {
 
     public static final String EXTRA_CATEGORY = "category";
+    private static final long MORPH_DURATION_MS = 400;
 
     private static final int MAX_DURATION_MS = 3 * 60 * 1000;
     private static final int TICK_MS = 60;
@@ -74,8 +81,10 @@ public class RecordActivity extends AppCompatActivity {
     private long lastTickAt;
     private long durationMs;
 
-    private View readyState;
-    private View recordingState;
+    private ConstraintLayout stage;
+    private ImageButton micButton;
+    private final ConstraintSet readyLayout = new ConstraintSet();
+    private final ConstraintSet recordingLayout = new ConstraintSet();
     private View analysingState;
     private View reviewState;
     private TextView timerText;
@@ -84,7 +93,7 @@ public class RecordActivity extends AppCompatActivity {
     private ObjectAnimator pulseAnimator;
     private ImageButton pauseButton;
     private EditText titleField;
-    private RadioGroup categoryGroup;
+    private CategoryPicker categoryGroup;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -94,10 +103,9 @@ public class RecordActivity extends AppCompatActivity {
         applySystemBarInsets();
         findViews();
         analysisService = new AnalysisService(this);
-        Categories.select(this, categoryGroup, getIntent().getStringExtra(EXTRA_CATEGORY));
-        findViewById(R.id.mic_button).setOnClickListener(view -> askPermissionThenRecord());
+        categoryGroup.setCategory(getIntent().getStringExtra(EXTRA_CATEGORY));
+        micButton.setOnClickListener(view -> onMicButtonClick());
         pauseButton.setOnClickListener(view -> togglePause());
-        findViewById(R.id.stop_button).setOnClickListener(view -> stopRecording());
         findViewById(R.id.save_button).setOnClickListener(view -> saveNote());
     }
 
@@ -142,8 +150,15 @@ public class RecordActivity extends AppCompatActivity {
     }
 
     private void findViews() {
-        readyState = findViewById(R.id.ready_state);
-        recordingState = findViewById(R.id.recording_state);
+        stage = findViewById(R.id.stage);
+        micButton = findViewById(R.id.mic_button);
+        readyLayout.clone(stage);
+        recordingLayout.clone(stage);
+        recordingLayout.setVerticalBias(R.id.mic_button, 0.85f);
+        recordingLayout.setVisibility(R.id.timer, View.VISIBLE);
+        recordingLayout.setVisibility(R.id.waveform, View.VISIBLE);
+        recordingLayout.setVisibility(R.id.pause_button, View.VISIBLE);
+        recordingLayout.setVisibility(R.id.record_hint, View.INVISIBLE);
         analysingState = findViewById(R.id.analysing_state);
         reviewState = findViewById(R.id.review_state);
         timerText = findViewById(R.id.timer);
@@ -154,16 +169,46 @@ public class RecordActivity extends AppCompatActivity {
     }
 
     private void showState(View state) {
-        View[] states = {readyState, recordingState, analysingState, reviewState};
+        View[] states = {stage, analysingState, reviewState};
         for (View view : states) {
             view.setVisibility(view == state ? View.VISIBLE : View.GONE);
         }
-        if (state == recordingState) {
-            startPulse(findViewById(R.id.recording_pulse));
-        } else if (state == analysingState) {
+        if (state == analysingState) {
             startPulse(findViewById(R.id.analysing_pulse));
-        } else {
+        } else if (state != stage) {
             stopPulse();
+        }
+    }
+
+    private void showReady() {
+        morphStage(readyLayout, R.drawable.ic_wave, R.string.start_recording);
+        showState(stage);
+        stopPulse();
+    }
+
+    private void showRecording() {
+        morphStage(recordingLayout, R.drawable.ic_stop, R.string.stop);
+        showState(stage);
+        startPulse(findViewById(R.id.recording_pulse));
+    }
+
+    private void morphStage(ConstraintSet layout, int iconRes, int descriptionRes) {
+        TransitionSet morph = new TransitionSet();
+        morph.addTransition(new ChangeBounds());
+        morph.addTransition(new Fade());
+        morph.setDuration(MORPH_DURATION_MS);
+        morph.setInterpolator(new DecelerateInterpolator());
+        TransitionManager.beginDelayedTransition(stage, morph);
+        layout.applyTo(stage);
+        micButton.setImageResource(iconRes);
+        micButton.setContentDescription(getString(descriptionRes));
+    }
+
+    private void onMicButtonClick() {
+        if (recorder == null) {
+            askPermissionThenRecord();
+        } else {
+            stopRecording();
         }
     }
 
@@ -229,7 +274,7 @@ public class RecordActivity extends AppCompatActivity {
         waveform.clear();
         pauseButton.setImageResource(R.drawable.ic_pause);
         pauseButton.setContentDescription(getString(R.string.pause));
-        showState(recordingState);
+        showRecording();
         handler.post(tick);
     }
 
@@ -279,7 +324,7 @@ public class RecordActivity extends AppCompatActivity {
     private void onAnalysisSuccess(NoteAnalysis result) {
         analysis = result;
         titleField.setText(result.title);
-        Categories.select(this, categoryGroup, result.category);
+        categoryGroup.setCategory(result.category);
         showState(reviewState);
     }
 
@@ -296,14 +341,14 @@ public class RecordActivity extends AppCompatActivity {
         }
         audioFile.delete();
         audioFile = null;
-        showState(readyState);
+        showReady();
     }
 
     private void saveNote() {
         String title = titleField.getText().toString().trim();
         Note note = new Note();
         note.title = title.isEmpty() ? getString(R.string.untitled_note) : title;
-        note.category = Categories.selected(this, categoryGroup);
+        note.category = categoryGroup.getCategory();
         note.summary = analysis == null ? "" : analysis.summary;
         note.keyPoints = analysis == null ? "" : analysis.keyPoints;
         note.transcript = analysis == null ? "" : analysis.transcript;

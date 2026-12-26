@@ -68,41 +68,11 @@
                 android:textColor="@color/text_secondary"
                 android:textSize="14sp" />
 
-            <RadioGroup
+            <com.emsi.murmur.ui.CategoryPicker
                 android:id="@+id/category_group"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:orientation="vertical">
-
-            <RadioButton
-                style="@style/Widget.Murmur.CategoryCard"
-                android:layout_width="match_parent"
-                android:layout_height="56dp"
-                android:layout_marginBottom="10dp"
-                android:text="@string/category_course" />
-
-            <RadioButton
-                style="@style/Widget.Murmur.CategoryCard"
-                android:layout_width="match_parent"
-                android:layout_height="56dp"
-                android:layout_marginBottom="10dp"
-                android:text="@string/category_meeting" />
-
-            <RadioButton
-                style="@style/Widget.Murmur.CategoryCard"
-                android:layout_width="match_parent"
-                android:layout_height="56dp"
-                android:layout_marginBottom="10dp"
-                android:text="@string/category_idea" />
-
-            <RadioButton
-                style="@style/Widget.Murmur.CategoryCard"
-                android:layout_width="match_parent"
-                android:layout_height="56dp"
-                android:layout_marginBottom="10dp"
-                android:text="@string/category_personal" />
-            </RadioGroup>
+                android:layout_marginTop="8dp" />
 
             <CheckBox
                 android:id="@+id/favorite_checkbox"

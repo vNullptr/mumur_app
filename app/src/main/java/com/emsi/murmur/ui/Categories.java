@@ -6,8 +6,6 @@
 package com.emsi.murmur.ui;
 
 import android.content.Context;
-import android.widget.RadioButton;
-import android.widget.RadioGroup;
 
 import androidx.core.content.ContextCompat;
 
@@ -36,21 +34,5 @@ public class Categories {
             }
         }
         return ContextCompat.getColor(context, R.color.text_secondary);
-    }
-
-    public static void select(Context context, RadioGroup group, String category) {
-        String[] names = names(context);
-        int index = 0;
-        for (int i = 0; i < names.length; i++) {
-            if (names[i].equals(category)) {
-                index = i;
-            }
-        }
-        ((RadioButton) group.getChildAt(index)).setChecked(true);
-    }
-
-    public static String selected(Context context, RadioGroup group) {
-        int index = group.indexOfChild(group.findViewById(group.getCheckedRadioButtonId()));
-        return names(context)[index];
     }
 }

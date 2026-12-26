@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+ Projet : Murmur
+ Fichier : ic_radio_on.xml
+ Description : Pastille cochee des cartes de choix
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="22dp"
+    android:height="22dp"
+    android:viewportWidth="22"
+    android:viewportHeight="22">
+    <path
+        android:fillColor="@color/background"
+        android:pathData="M11,1a10,10 0 1 0 0,20a10,10 0 1 0 0,-20z" />
+    <path
+        android:pathData="M6.5,11.2l3.2,3.2l5.8,-6.2"
+        android:strokeColor="@color/accent"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.8" />
+</vector>

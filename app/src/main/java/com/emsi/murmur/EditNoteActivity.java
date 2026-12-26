@@ -15,7 +15,6 @@ import android.os.Bundle;
 import android.view.MenuItem;
 import android.widget.CheckBox;
 import android.widget.EditText;
-import android.widget.RadioGroup;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -31,7 +30,7 @@ import com.emsi.murmur.data.AppDatabase;
 import com.emsi.murmur.data.Note;
 import com.emsi.murmur.data.NoteDao;
 import com.emsi.murmur.reminder.ReminderScheduler;
-import com.emsi.murmur.ui.Categories;
+import com.emsi.murmur.ui.CategoryPicker;
 
 import java.util.Calendar;
 
@@ -44,7 +43,7 @@ public class EditNoteActivity extends AppCompatActivity {
     private long reminderAt;
     private EditText titleField;
     private EditText summaryField;
-    private RadioGroup categoryGroup;
+    private CategoryPicker categoryGroup;
     private CheckBox favoriteCheckbox;
     private TextView reminderText;
 
@@ -98,7 +97,7 @@ public class EditNoteActivity extends AppCompatActivity {
     private void showNote() {
         titleField.setText(note.title);
         summaryField.setText(note.summary);
-        Categories.select(this, categoryGroup, note.category);
+        categoryGroup.setCategory(note.category);
         favoriteCheckbox.setChecked(note.favorite);
         setReminder(note.reminderAt);
     }
@@ -150,7 +149,7 @@ public class EditNoteActivity extends AppCompatActivity {
         String title = titleField.getText().toString().trim();
         note.title = title.isEmpty() ? getString(R.string.untitled_note) : title;
         note.summary = summaryField.getText().toString().trim();
-        note.category = Categories.selected(this, categoryGroup);
+        note.category = categoryGroup.getCategory();
         note.favorite = favoriteCheckbox.isChecked();
         note.reminderAt = reminderAt;
         noteDao.update(note);

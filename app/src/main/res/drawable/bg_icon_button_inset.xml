@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+ Projet : Murmur
+ Fichier : bg_icon_button_inset.xml
+ Description : Fond doux du bouton de menu de la barre de titre
+-->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:insetBottom="10dp"
+    android:insetLeft="4dp"
+    android:insetRight="12dp"
+    android:insetTop="10dp">
+    <shape android:shape="rectangle">
+        <solid android:color="@color/soft" />
+        <corners android:radius="10dp" />
+    </shape>
+</inset>

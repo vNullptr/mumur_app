@@ -92,11 +92,11 @@
             android:text="@string/new_note"
             android:textSize="16sp"
             app:cornerRadius="18dp"
-            app:icon="@drawable/ic_mic"
+            app:icon="@drawable/ic_wave"
             app:iconGravity="textStart"
             app:iconPadding="10dp"
             app:iconSize="22dp"
-            app:iconTint="@color/background" />
+            app:iconTint="@null" />
     </FrameLayout>
 
 </LinearLayout>

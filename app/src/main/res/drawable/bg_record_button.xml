@@ -1,13 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
  Projet : Murmur
- Fichier : bg_capsule.xml
- Description : Bouton capsule avec anneau fin pour enregistrer
+ Fichier : bg_record_button.xml
+ Description : Bouton rond avec anneau fin pour enregistrer
 -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item>
-        <shape android:shape="rectangle">
-            <corners android:radius="100dp" />
+        <shape android:shape="oval">
             <stroke android:width="2dp" android:color="@color/tint" />
         </shape>
     </item>
@@ -16,9 +15,8 @@
         android:left="6dp"
         android:right="6dp"
         android:top="6dp">
-        <shape android:shape="rectangle">
+        <shape android:shape="oval">
             <solid android:color="@color/accent" />
-            <corners android:radius="100dp" />
         </shape>
     </item>
 </layer-list>

@@ -12,7 +12,7 @@
         <item name="colorOnSurface">@color/text_primary</item>
         <item name="colorOnSurfaceVariant">@color/text_secondary</item>
         <item name="android:colorBackground">@color/background</item>
-        <item name="android:windowBackground">@color/background</item>
+        <item name="android:windowBackground">@drawable/bg_screen</item>
         <item name="android:textColorPrimary">@color/text_primary</item>
         <item name="android:textColorSecondary">@color/text_secondary</item>
         <item name="android:textColorHint">@color/text_secondary</item>
@@ -21,6 +21,10 @@
         <item name="shapeAppearanceSmallComponent">@style/Shape.Murmur</item>
         <item name="shapeAppearanceMediumComponent">@style/Shape.Murmur</item>
         <item name="shapeAppearanceLargeComponent">@style/Shape.Murmur</item>
+        <item name="popupMenuBackground">@drawable/bg_popup</item>
+        <item name="popupMenuStyle">@style/Widget.Murmur.PopupMenu</item>
+        <item name="actionOverflowMenuStyle">@style/Widget.Murmur.PopupMenu</item>
+        <item name="actionOverflowButtonStyle">@style/Widget.Murmur.Overflow</item>
         <item name="materialButtonStyle">@style/Widget.Murmur.Button</item>
         <item name="android:windowAnimationStyle">@style/Animation.Murmur</item>
     </style>
@@ -34,10 +38,17 @@
         <item name="android:button">@null</item>
         <item name="android:background">@drawable/bg_choice</item>
         <item name="android:textColor">@color/choice_text</item>
-        <item name="android:textSize">16sp</item>
+        <item name="android:textSize">15sp</item>
         <item name="android:textStyle">bold</item>
-        <item name="android:gravity">center_vertical</item>
-        <item name="android:paddingHorizontal">20dp</item>
+        <item name="android:gravity">bottom|start</item>
+        <item name="android:padding">16dp</item>
+    </style>
+    <style name="Widget.Murmur.PopupMenu" parent="Widget.Material3.PopupMenu">
+        <item name="android:popupBackground">@drawable/bg_popup</item>
+        <item name="android:popupElevation">0dp</item>
+    </style>
+    <style name="Widget.Murmur.Overflow" parent="Widget.AppCompat.ActionButton.Overflow">
+        <item name="android:background">@drawable/bg_icon_button_inset</item>
     </style>
     <style name="Shape.Murmur" parent="">
         <item name="cornerFamily">rounded</item>

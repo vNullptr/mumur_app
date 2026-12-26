@@ -2,26 +2,33 @@
 <!--
  Projet : Murmur
  Fichier : ic_launcher_foreground.xml
- Description : Micro de l'icone de l'application
+ Description : Premier plan de l icone : le logo Murmur
 -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <path
-        android:fillColor="@color/background"
-        android:pathData="M24.5,45h7v18h-7z" />
-    <path
-        android:fillColor="@color/background"
-        android:pathData="M37.5,35h7v38h-7z" />
-    <path
-        android:fillColor="@color/background"
-        android:pathData="M50.5,25h7v58h-7z" />
-    <path
-        android:fillColor="@color/background"
-        android:pathData="M63.5,37h7v34h-7z" />
-    <path
-        android:fillColor="@color/background"
-        android:pathData="M76.5,46h7v16h-7z" />
+    <group
+        android:scaleX="0.09"
+        android:scaleY="0.09"
+        android:translateX="28.8"
+        android:translateY="28.8">
+        <group>
+            <path
+                android:pathData="M 46,426 A 99,99 0 0 0 244,426 V 164 A 99,119 0 0 0 46,164 V 362 C 70,362 86,348 92,320 L 113,203 C 118,175 130,165 143,165 C 160,165 174,178 174,198 V 428"
+                android:strokeColor="@color/text_primary"
+                android:strokeLineCap="round"
+                android:strokeLineJoin="round"
+                android:strokeWidth="38" />
+        </group>
+        <group android:pivotX="280" android:scaleX="-1">
+            <path
+                android:pathData="M 46,426 A 99,99 0 0 0 244,426 V 164 A 99,119 0 0 0 46,164 V 362 C 70,362 86,348 92,320 L 113,203 C 118,175 130,165 143,165 C 160,165 174,178 174,198 V 428"
+                android:strokeColor="@color/text_primary"
+                android:strokeLineCap="round"
+                android:strokeLineJoin="round"
+                android:strokeWidth="38" />
+        </group>
+    </group>
 </vector>

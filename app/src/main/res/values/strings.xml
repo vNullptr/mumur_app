@@ -11,4 +11,16 @@
     <string name="category_meeting">Réunion</string>
     <string name="category_idea">Idée</string>
     <string name="category_personal">Personnel</string>
+    <string name="sample_1_title">Révision du chapitre SQLite</string>
+    <string name="sample_1_summary">Le cours présente SQLite comme une base de données légère intégrée à Android. Une clé primaire identifie chaque ligne et les requêtes SELECT, INSERT, UPDATE et DELETE suffisent pour l\'essentiel.</string>
+    <string name="sample_1_points">SQLite est intégrée à Android\nChaque table a une clé primaire\nLes requêtes de base : SELECT, INSERT, UPDATE, DELETE\nRoom simplifie l\'accès aux données</string>
+    <string name="sample_1_transcript">Alors, euh, aujourd\'hui on révise le chapitre sur SQLite. SQLite, c\'est une base de données, une base de données légère qui est directement intégrée à Android. Chaque table doit avoir une clé primaire, donc un identifiant unique pour chaque ligne. Ensuite il faut retenir les quatre requêtes de base : SELECT, INSERT, UPDATE et DELETE. Et enfin, Room, c\'est une couche qui simplifie tout ça, du coup on n\'écrit presque plus de SQL à la main.</string>
+    <string name="sample_2_title">Point d\'équipe du lundi</string>
+    <string name="sample_2_summary">L\'équipe a fait le point sur l\'avancement du projet de mobile. La maquette est terminée et la base de données reste à finir avant vendredi. Une démonstration est prévue la semaine prochaine.</string>
+    <string name="sample_2_points">Maquette terminée\nBase de données à finir avant vendredi\nDémonstration la semaine prochaine\nYassine prépare le serveur</string>
+    <string name="sample_2_transcript">Bon, on commence le point du lundi. Alors, la maquette, elle est terminée, c\'est bon de ce côté-là. Par contre la base de données, il reste encore, euh, il reste encore un peu de travail, il faut finir ça avant vendredi. On a une démonstration la semaine prochaine, donc il ne faut pas traîner. Yassine, tu t\'occupes du serveur, d\'accord ? Parfait, on se retrouve mercredi pour refaire un point.</string>
+    <string name="sample_3_title">Idée d\'application de révisions</string>
+    <string name="sample_3_summary">Une application de cartes mémoire qui génère les questions à partir des notes de cours. Elle proposerait des rappels espacés pour mieux retenir avant les examens.</string>
+    <string name="sample_3_points">Cartes mémoire créées depuis les notes\nQuestions générées automatiquement\nRappels espacés avant les examens</string>
+    <string name="sample_3_transcript">J\'ai une idée, une idée d\'application pour réviser. En fait ce serait des cartes mémoire, mais générées toutes seules à partir de nos notes de cours. L\'application poserait des questions, et puis elle enverrait des rappels, des rappels espacés, pour qu\'on retienne mieux avant les examens. Voilà, il faudra que j\'y réfléchisse encore.</string>
 </resources>

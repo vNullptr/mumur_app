@@ -5,9 +5,9 @@
  Description : Theme sombre unique de l'application
 -->
 <resources>
-    <style name="Theme.Murmur" parent="Theme.Material3.Dark.NoActionBar">
+    <style name="Theme.Murmur" parent="Theme.Material3.Light.NoActionBar">
         <item name="colorPrimary">@color/accent</item>
-        <item name="colorOnPrimary">@color/background</item>
+        <item name="colorOnPrimary">@android:color/white</item>
         <item name="colorSurface">@color/surface</item>
         <item name="colorOnSurface">@color/text_primary</item>
         <item name="colorOnSurfaceVariant">@color/text_secondary</item>
@@ -18,7 +18,21 @@
         <item name="android:textColorHint">@color/text_secondary</item>
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="shapeAppearanceSmallComponent">@style/Shape.Murmur</item>
+        <item name="shapeAppearanceMediumComponent">@style/Shape.Murmur</item>
+        <item name="shapeAppearanceLargeComponent">@style/Shape.Murmur</item>
+        <item name="materialButtonStyle">@style/Widget.Murmur.Button</item>
         <item name="android:windowAnimationStyle">@style/Animation.Murmur</item>
+    </style>
+    <style name="Widget.Murmur.Button" parent="Widget.Material3.Button">
+        <item name="cornerRadius">12dp</item>
+    </style>
+    <style name="Widget.Murmur.Button.Outlined" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="cornerRadius">12dp</item>
+    </style>
+    <style name="Shape.Murmur" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">10dp</item>
     </style>
     <style name="Animation.Murmur" parent="@android:style/Animation.Activity">
         <item name="android:activityOpenEnterAnimation">@anim/slide_in_right</item>

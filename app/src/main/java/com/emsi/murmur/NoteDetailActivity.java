@@ -35,6 +35,7 @@ import com.emsi.murmur.data.Note;
 import com.emsi.murmur.data.NoteDao;
 import com.emsi.murmur.network.AnalysisService;
 import com.emsi.murmur.network.NoteAnalysis;
+import com.emsi.murmur.reminder.ReminderScheduler;
 import com.emsi.murmur.ui.Categories;
 
 import java.io.File;
@@ -325,6 +326,7 @@ public class NoteDetailActivity extends AppCompatActivity {
     }
 
     private void deleteNote() {
+        ReminderScheduler.cancel(this, note.id);
         note.deleteAudioFile();
         noteDao.delete(note);
         finish();

@@ -5,9 +5,12 @@
  */
 package com.emsi.murmur;
 
+import android.Manifest;
 import android.app.DatePickerDialog;
 import android.app.TimePickerDialog;
+import android.content.pm.PackageManager;
 import android.graphics.Color;
+import android.os.Build;
 import android.os.Bundle;
 import android.view.MenuItem;
 import android.widget.CheckBox;
@@ -19,6 +22,7 @@ import android.widget.Toast;
 import androidx.activity.EdgeToEdge;
 import androidx.activity.SystemBarStyle;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.app.ActivityCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
@@ -26,11 +30,14 @@ import androidx.core.view.WindowInsetsCompat;
 import com.emsi.murmur.data.AppDatabase;
 import com.emsi.murmur.data.Note;
 import com.emsi.murmur.data.NoteDao;
+import com.emsi.murmur.reminder.ReminderScheduler;
 import com.emsi.murmur.ui.Categories;
 
 import java.util.Calendar;
 
 public class EditNoteActivity extends AppCompatActivity {
+
+    private static final int NOTIFICATION_PERMISSION_REQUEST = 2;
 
     private NoteDao noteDao;
     private Note note;
@@ -126,6 +133,17 @@ public class EditNoteActivity extends AppCompatActivity {
             return;
         }
         setReminder(chosen.getTimeInMillis());
+        askNotificationPermission();
+    }
+
+    private void askNotificationPermission() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
+            return;
+        }
+        if (checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+            ActivityCompat.requestPermissions(this, new String[]{Manifest.permission.POST_NOTIFICATIONS},
+                    NOTIFICATION_PERMISSION_REQUEST);
+        }
     }
 
     private void saveNote() {
@@ -136,6 +154,7 @@ public class EditNoteActivity extends AppCompatActivity {
         note.favorite = favoriteCheckbox.isChecked();
         note.reminderAt = reminderAt;
         noteDao.update(note);
+        ReminderScheduler.update(this, note);
         finish();
     }
 }

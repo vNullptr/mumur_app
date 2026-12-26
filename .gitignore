@@ -1,0 +1,11 @@
+# Android Studio
+.gradle/
+.idea/
+build/
+*.iml
+local.properties
+
+# Serveur Python
+.env
+.venv/
+__pycache__/

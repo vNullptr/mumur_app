@@ -156,6 +156,34 @@
                     android:layout_marginTop="8dp"
                     android:orientation="vertical" />
             </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/player_card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:background="@drawable/bg_card"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="12dp"
+                android:visibility="gone">
+
+                <ImageButton
+                    android:id="@+id/play_button"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:background="@drawable/bg_mic_button"
+                    android:contentDescription="@string/play"
+                    android:src="@drawable/ic_play"
+                    app:tint="@color/background" />
+
+                <SeekBar
+                    android:id="@+id/seek_bar"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:layout_weight="1" />
+            </LinearLayout>
         </LinearLayout>
     </ScrollView>
 

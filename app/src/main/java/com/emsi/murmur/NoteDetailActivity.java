@@ -7,12 +7,17 @@ package com.emsi.murmur;
 
 import android.content.Intent;
 import android.graphics.Color;
+import android.media.MediaPlayer;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
 import android.widget.Button;
+import android.widget.ImageButton;
 import android.widget.LinearLayout;
+import android.widget.SeekBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -33,11 +38,28 @@ import com.emsi.murmur.network.NoteAnalysis;
 import com.emsi.murmur.ui.Categories;
 
 import java.io.File;
+import java.io.IOException;
 
 public class NoteDetailActivity extends AppCompatActivity {
 
     public static final String EXTRA_NOTE_ID = "note_id";
 
+    private static final String STATE_POSITION = "position";
+    private static final int PROGRESS_REFRESH_MS = 200;
+
+    private final Handler handler = new Handler(Looper.getMainLooper());
+    private final Runnable refreshProgress = new Runnable() {
+        @Override
+        public void run() {
+            seekBar.setProgress(player.getCurrentPosition());
+            handler.postDelayed(this, PROGRESS_REFRESH_MS);
+        }
+    };
+
+    private MediaPlayer player;
+    private int playbackPosition;
+    private ImageButton playButton;
+    private SeekBar seekBar;
     private NoteDao noteDao;
     private Note note;
     private AnalysisService analysisService;
@@ -56,23 +78,63 @@ public class NoteDetailActivity extends AppCompatActivity {
         analysisService = new AnalysisService(this);
         retryButton = findViewById(R.id.retry_button);
         retryButton.setOnClickListener(view -> retryAnalysis());
+        setupPlayerControls();
+        if (savedInstanceState != null) {
+            playbackPosition = savedInstanceState.getInt(STATE_POSITION);
+        }
     }
 
     @Override
-    protected void onDestroy() {
-        super.onDestroy();
-        analysisService.cancel();
-    }
-
-    @Override
-    protected void onResume() {
-        super.onResume();
+    protected void onStart() {
+        super.onStart();
         note = noteDao.findById(getIntent().getLongExtra(EXTRA_NOTE_ID, 0));
         if (note == null) {
             finish();
             return;
         }
         showNote();
+        preparePlayer();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (player != null) {
+            handler.post(refreshProgress);
+        }
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        if (player != null && player.isPlaying()) {
+            player.pause();
+            playButton.setImageResource(R.drawable.ic_play);
+        }
+    }
+
+    @Override
+    protected void onStop() {
+        super.onStop();
+        handler.removeCallbacks(refreshProgress);
+    }
+
+    @Override
+    protected void onSaveInstanceState(Bundle outState) {
+        super.onSaveInstanceState(outState);
+        if (player != null) {
+            outState.putInt(STATE_POSITION, player.getCurrentPosition());
+        }
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        analysisService.cancel();
+        if (player != null) {
+            player.release();
+            player = null;
+        }
     }
 
     @Override
@@ -102,6 +164,58 @@ public class NoteDetailActivity extends AppCompatActivity {
             view.setPadding(bars.left, bars.top, bars.right, bars.bottom);
             return insets;
         });
+    }
+
+    private void setupPlayerControls() {
+        playButton = findViewById(R.id.play_button);
+        seekBar = findViewById(R.id.seek_bar);
+        playButton.setOnClickListener(view -> togglePlayback());
+        seekBar.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+            @Override
+            public void onProgressChanged(SeekBar bar, int progress, boolean fromUser) {
+                if (fromUser) {
+                    player.seekTo(progress);
+                }
+            }
+
+            @Override
+            public void onStartTrackingTouch(SeekBar bar) {
+            }
+
+            @Override
+            public void onStopTrackingTouch(SeekBar bar) {
+            }
+        });
+    }
+
+    private void preparePlayer() {
+        if (player != null || note.audioPath == null) {
+            return;
+        }
+        MediaPlayer newPlayer = new MediaPlayer();
+        try {
+            newPlayer.setDataSource(note.audioPath);
+            newPlayer.prepare();
+        } catch (IOException e) {
+            newPlayer.release();
+            return;
+        }
+        player = newPlayer;
+        player.seekTo(playbackPosition);
+        player.setOnCompletionListener(finished -> playButton.setImageResource(R.drawable.ic_play));
+        seekBar.setMax(player.getDuration());
+        seekBar.setProgress(playbackPosition);
+        findViewById(R.id.player_card).setVisibility(View.VISIBLE);
+    }
+
+    private void togglePlayback() {
+        if (player.isPlaying()) {
+            player.pause();
+            playButton.setImageResource(R.drawable.ic_play);
+        } else {
+            player.start();
+            playButton.setImageResource(R.drawable.ic_pause);
+        }
     }
 
     private void showNote() {

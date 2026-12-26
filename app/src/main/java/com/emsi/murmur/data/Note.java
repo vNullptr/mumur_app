@@ -8,6 +8,7 @@ package com.emsi.murmur.data;
 import androidx.room.Entity;
 import androidx.room.PrimaryKey;
 
+import java.io.File;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.Locale;
@@ -27,6 +28,12 @@ public class Note {
     public long createdAt;
     public boolean favorite;
     public long reminderAt;
+
+    public void deleteAudioFile() {
+        if (audioPath != null) {
+            new File(audioPath).delete();
+        }
+    }
 
     public static String formatDuration(long durationMs) {
         long totalSeconds = durationMs / 1000;

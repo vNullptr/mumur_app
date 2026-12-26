@@ -10,7 +10,6 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
-import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.TextView;
 
@@ -24,8 +23,15 @@ import java.util.ArrayList;
 
 public class NoteAdapter extends ArrayAdapter<Note> {
 
-    public NoteAdapter(Context context) {
+    public interface OnMoreClickListener {
+        void onMoreClick(View anchor, Note note);
+    }
+
+    private final OnMoreClickListener moreClickListener;
+
+    public NoteAdapter(Context context, OnMoreClickListener moreClickListener) {
         super(context, 0, new ArrayList<>());
+        this.moreClickListener = moreClickListener;
     }
 
     @NonNull
@@ -43,6 +49,7 @@ public class NoteAdapter extends ArrayAdapter<Note> {
                 R.string.note_meta, Note.formatDate(note.createdAt), Note.formatDuration(note.durationMs)));
         ImageView star = row.findViewById(R.id.star);
         star.setVisibility(note.favorite ? View.VISIBLE : View.GONE);
+        row.findViewById(R.id.more_button).setOnClickListener(button -> moreClickListener.onMoreClick(button, note));
         return row;
     }
 

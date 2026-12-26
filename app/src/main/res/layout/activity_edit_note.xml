@@ -155,15 +155,16 @@
                     android:text="@string/remove_reminder"
                     android:textColor="@color/text_primary" />
             </LinearLayout>
+
+            <Button
+                android:id="@+id/save_button"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:layout_marginTop="32dp"
+                android:layout_marginBottom="16dp"
+                android:text="@string/save"
+                android:textSize="16sp" />
         </LinearLayout>
     </ScrollView>
-
-    <Button
-        android:id="@+id/save_button"
-        android:layout_width="match_parent"
-        android:layout_height="56dp"
-        android:layout_margin="16dp"
-        android:text="@string/save"
-        android:textSize="16sp" />
 
 </LinearLayout>

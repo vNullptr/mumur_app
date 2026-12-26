@@ -8,6 +8,10 @@ package com.emsi.murmur.data;
 import androidx.room.Entity;
 import androidx.room.PrimaryKey;
 
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.Locale;
+
 @Entity(tableName = "notes")
 public class Note {
 
@@ -23,4 +27,13 @@ public class Note {
     public long createdAt;
     public boolean favorite;
     public long reminderAt;
+
+    public static String formatDuration(long durationMs) {
+        long totalSeconds = durationMs / 1000;
+        return String.format(Locale.FRENCH, "%d:%02d", totalSeconds / 60, totalSeconds % 60);
+    }
+
+    public static String formatDate(long timeMs) {
+        return new SimpleDateFormat("d MMM yyyy", Locale.FRENCH).format(new Date(timeMs));
+    }
 }

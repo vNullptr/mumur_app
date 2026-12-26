@@ -27,6 +27,14 @@
     <string name="close">Fermer</string>
     <string name="title_hint">Titre</string>
     <string name="delete_confirm">Supprimer cette note ?</string>
+    <string name="share">Partager</string>
+    <string name="category_label">Catégorie</string>
+    <string name="date_label">Date</string>
+    <string name="duration_label">Durée</string>
+    <string name="reminder_label">Rappel</string>
+    <string name="no_reminder">Aucun</string>
+    <string name="summary_title">Résumé</string>
+    <string name="key_points_title">Points clés</string>
     <string name="sample_1_title">Révision du chapitre SQLite</string>
     <string name="sample_1_summary">Le cours présente SQLite comme une base de données légère intégrée à Android. Une clé primaire identifie chaque ligne et les requêtes SELECT, INSERT, UPDATE et DELETE suffisent pour l\'essentiel.</string>
     <string name="sample_1_points">SQLite est intégrée à Android\nChaque table a une clé primaire\nLes requêtes de base : SELECT, INSERT, UPDATE, DELETE\nRoom simplifie l\'accès aux données</string>

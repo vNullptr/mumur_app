@@ -43,4 +43,8 @@ public class Note {
     public static String formatDate(long timeMs) {
         return new SimpleDateFormat("d MMM yyyy", Locale.FRENCH).format(new Date(timeMs));
     }
+
+    public static String formatDateTime(long timeMs) {
+        return new SimpleDateFormat("d MMM yyyy HH:mm", Locale.FRENCH).format(new Date(timeMs));
+    }
 }

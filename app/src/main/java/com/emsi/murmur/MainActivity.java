@@ -5,6 +5,7 @@
  */
 package com.emsi.murmur;
 
+import android.content.Intent;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.text.Editable;
@@ -92,6 +93,7 @@ public class MainActivity extends AppCompatActivity {
         ListView listView = findViewById(R.id.note_list);
         listView.setAdapter(adapter);
         listView.setEmptyView(findViewById(R.id.empty_state));
+        listView.setOnItemClickListener((parent, view, position, id) -> openNote(adapter.getItem(position)));
     }
 
     private void setupFilters() {
@@ -139,6 +141,12 @@ public class MainActivity extends AppCompatActivity {
     private void refreshList() {
         adapter.clear();
         adapter.addAll(noteDao.search(selectedCategory(), searchField.getText().toString()));
+    }
+
+    private void openNote(Note note) {
+        Intent intent = new Intent(this, NoteDetailActivity.class);
+        intent.putExtra(NoteDetailActivity.EXTRA_NOTE_ID, note.id);
+        startActivity(intent);
     }
 
     private void showAboutDialog() {

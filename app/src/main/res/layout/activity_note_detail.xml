@@ -112,7 +112,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/summary_title"
-                    android:textColor="@color/accent"
+                    android:textColor="@color/tint"
                     android:textSize="14sp"
                     android:textStyle="bold" />
 
@@ -145,7 +145,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/key_points_title"
-                    android:textColor="@color/accent"
+                    android:textColor="@color/tint"
                     android:textSize="14sp"
                     android:textStyle="bold" />
 

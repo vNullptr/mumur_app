@@ -5,15 +5,17 @@
  Description : Couleurs de l'application
 -->
 <resources>
-    <color name="background">#F2F2F7</color>
+    <color name="background">#FAF9F6</color>
     <color name="surface">#FFFFFF</color>
-    <color name="text_primary">#1C1C1E</color>
-    <color name="text_secondary">#8E8E93</color>
-    <color name="accent">#1C1C1E</color>
+    <color name="text_primary">#111111</color>
+    <color name="text_secondary">#8C8B86</color>
+    <color name="accent">#111111</color>
     <color name="category_course">#2F6FD0</color>
     <color name="category_meeting">#7A4BC7</color>
     <color name="category_idea">#C98A0A</color>
     <color name="category_personal">#1E9E74</color>
-    <color name="highlight">#80FFD54F</color>
-    <color name="pulse">#1F1C1C1E</color>
+    <color name="highlight">#66B7AEFF</color>
+    <color name="pulse">#267C6CF0</color>
+    <color name="tint">#7C6CF0</color>
+    <color name="border">#ECEAE4</color>
 </resources>

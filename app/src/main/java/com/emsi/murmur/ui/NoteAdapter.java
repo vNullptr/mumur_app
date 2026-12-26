@@ -42,7 +42,9 @@ public class NoteAdapter extends ArrayAdapter<Note> {
             row = LayoutInflater.from(getContext()).inflate(R.layout.item_note, parent, false);
         }
         Note note = getItem(position);
-        row.findViewById(R.id.category_bar).setBackgroundColor(Categories.colorOf(getContext(), note.category));
+        TextView category = row.findViewById(R.id.category);
+        category.setText(note.category);
+        category.setTextColor(Categories.colorOf(getContext(), note.category));
         ((TextView) row.findViewById(R.id.title)).setText(note.title);
         ((TextView) row.findViewById(R.id.summary)).setText(firstLine(note));
         ((TextView) row.findViewById(R.id.meta)).setText(getContext().getString(

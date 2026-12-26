@@ -28,7 +28,7 @@ public class WaveformView extends View {
 
     public WaveformView(Context context, AttributeSet attrs) {
         super(context, attrs);
-        paint.setColor(ContextCompat.getColor(context, R.color.accent));
+        paint.setColor(ContextCompat.getColor(context, R.color.tint));
         minBarHeight = 4 * context.getResources().getDisplayMetrics().density;
     }
 

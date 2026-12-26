@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+ Projet : Murmur
+ Fichier : bg_pulse.xml
+ Description : Cercle de pulsation derriere le micro
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="oval">
+    <solid android:color="@color/pulse" />
+</shape>

@@ -1,3 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+ Projet : Murmur
+ Fichier : strings.xml
+ Description : Textes de l'interface
+-->
 <resources>
     <string name="app_name">Murmur</string>
+    <string name="category_all">Toutes</string>
+    <string name="category_course">Cours</string>
+    <string name="category_meeting">Réunion</string>
+    <string name="category_idea">Idée</string>
+    <string name="category_personal">Personnel</string>
 </resources>

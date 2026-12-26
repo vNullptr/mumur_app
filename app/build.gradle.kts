@@ -3,7 +3,7 @@ plugins {
 }
 
 android {
-    namespace = "com.example.murmur"
+    namespace = "com.emsi.murmur"
     compileSdk {
         version = release(36) {
             minorApiLevel = 1
@@ -11,13 +11,11 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.example.murmur"
-        minSdk = 24
+        applicationId = "com.emsi.murmur"
+        minSdk = 26
         targetSdk = 36
         versionCode = 1
         versionName = "1.0"
-
-        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
     buildTypes {
@@ -36,11 +34,10 @@ android {
 }
 
 dependencies {
-    implementation(libs.activity.ktx)
     implementation(libs.appcompat)
     implementation(libs.constraintlayout)
     implementation(libs.material)
-    testImplementation(libs.junit)
-    androidTestImplementation(libs.espresso.core)
-    androidTestImplementation(libs.ext.junit)
+    implementation(libs.room.runtime)
+    annotationProcessor(libs.room.compiler)
+    implementation(libs.volley)
 }

@@ -1,5 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+ Projet : Murmur
+ Fichier : colors.xml
+ Description : Couleurs de l'application
+-->
 <resources>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
+    <color name="background">#0E0F13</color>
+    <color name="surface">#181A21</color>
+    <color name="text_primary">#F2F0EA</color>
+    <color name="text_secondary">#8B8E99</color>
+    <color name="accent">#FF7A59</color>
+    <color name="category_course">#6EA8FE</color>
+    <color name="category_meeting">#B794F6</color>
+    <color name="category_idea">#F6C667</color>
+    <color name="category_personal">#5FD3A6</color>
+    <color name="pulse">#33FF7A59</color>
 </resources>

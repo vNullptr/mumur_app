@@ -149,6 +149,8 @@ public class NoteDetailActivity extends AppCompatActivity {
         int id = item.getItemId();
         if (id == android.R.id.home) {
             finish();
+        } else if (id == R.id.action_edit) {
+            openEditor();
         } else if (id == R.id.action_share) {
             shareNote();
         } else if (id == R.id.action_delete) {
@@ -292,6 +294,12 @@ public class NoteDetailActivity extends AppCompatActivity {
             ((TextView) row.findViewById(R.id.point_text)).setText(point);
             container.addView(row);
         }
+    }
+
+    private void openEditor() {
+        Intent intent = new Intent(this, EditNoteActivity.class);
+        intent.putExtra(EXTRA_NOTE_ID, note.id);
+        startActivity(intent);
     }
 
     private void openTranscript() {

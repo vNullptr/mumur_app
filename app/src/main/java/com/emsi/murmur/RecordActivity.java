@@ -19,7 +19,6 @@ import android.os.SystemClock;
 import android.view.View;
 import android.widget.EditText;
 import android.widget.ImageButton;
-import android.widget.RadioButton;
 import android.widget.RadioGroup;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -95,7 +94,7 @@ public class RecordActivity extends AppCompatActivity {
         applySystemBarInsets();
         findViews();
         analysisService = new AnalysisService(this);
-        selectCategory(getIntent().getStringExtra(EXTRA_CATEGORY));
+        Categories.select(this, categoryGroup, getIntent().getStringExtra(EXTRA_CATEGORY));
         findViewById(R.id.mic_button).setOnClickListener(view -> askPermissionThenRecord());
         pauseButton.setOnClickListener(view -> togglePause());
         findViewById(R.id.stop_button).setOnClickListener(view -> stopRecording());
@@ -189,22 +188,6 @@ public class RecordActivity extends AppCompatActivity {
         pulseView.setAlpha(0f);
     }
 
-    private void selectCategory(String category) {
-        String[] names = Categories.names(this);
-        int index = 0;
-        for (int i = 0; i < names.length; i++) {
-            if (names[i].equals(category)) {
-                index = i;
-            }
-        }
-        ((RadioButton) categoryGroup.getChildAt(index)).setChecked(true);
-    }
-
-    private String selectedCategory() {
-        int index = categoryGroup.indexOfChild(findViewById(categoryGroup.getCheckedRadioButtonId()));
-        return Categories.names(this)[index];
-    }
-
     private void askPermissionThenRecord() {
         if (ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO)
                 == PackageManager.PERMISSION_GRANTED) {
@@ -296,7 +279,7 @@ public class RecordActivity extends AppCompatActivity {
     private void onAnalysisSuccess(NoteAnalysis result) {
         analysis = result;
         titleField.setText(result.title);
-        selectCategory(result.category);
+        Categories.select(this, categoryGroup, result.category);
         showState(reviewState);
     }
 
@@ -320,7 +303,7 @@ public class RecordActivity extends AppCompatActivity {
         String title = titleField.getText().toString().trim();
         Note note = new Note();
         note.title = title.isEmpty() ? getString(R.string.untitled_note) : title;
-        note.category = selectedCategory();
+        note.category = Categories.selected(this, categoryGroup);
         note.summary = analysis == null ? "" : analysis.summary;
         note.keyPoints = analysis == null ? "" : analysis.keyPoints;
         note.transcript = analysis == null ? "" : analysis.transcript;

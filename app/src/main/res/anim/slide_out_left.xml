@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+ Projet : Murmur
+ Fichier : slide_out_left.xml
+ Description : Sortie de l ecran vers la gauche
+-->
+<translate xmlns:android="http://schemas.android.com/apk/res/android"
+    android:duration="250"
+    android:fromXDelta="0"
+    android:interpolator="@android:interpolator/decelerate_cubic"
+    android:toXDelta="-30%p" />

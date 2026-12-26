@@ -44,6 +44,7 @@ import java.io.IOException;
 public class NoteDetailActivity extends AppCompatActivity {
 
     public static final String EXTRA_NOTE_ID = "note_id";
+    public static final String EXTRA_NEW_NOTE = "new_note";
 
     private static final String STATE_POSITION = "position";
     private static final int PROGRESS_REFRESH_MS = 200;
@@ -84,6 +85,16 @@ public class NoteDetailActivity extends AppCompatActivity {
         if (savedInstanceState != null) {
             playbackPosition = savedInstanceState.getInt(STATE_POSITION);
         }
+        if (savedInstanceState == null && getIntent().getBooleanExtra(EXTRA_NEW_NOTE, false)) {
+            fadeIn(findViewById(R.id.summary_card), 200);
+            fadeIn(findViewById(R.id.key_points_section), 500);
+        }
+    }
+
+    private void fadeIn(View view, long delayMs) {
+        view.setAlpha(0f);
+        view.setTranslationY(48f);
+        view.animate().alpha(1f).translationY(0f).setStartDelay(delayMs).setDuration(400).start();
     }
 
     @Override

@@ -314,6 +314,7 @@ public class RecordActivity extends AppCompatActivity {
         saved = true;
         Intent intent = new Intent(this, NoteDetailActivity.class);
         intent.putExtra(NoteDetailActivity.EXTRA_NOTE_ID, id);
+        intent.putExtra(NoteDetailActivity.EXTRA_NEW_NOTE, true);
         startActivity(intent);
         finish();
     }

@@ -45,6 +45,10 @@
     <string name="record_failed">Impossible de démarrer l\'enregistrement</string>
     <string name="permission_needed">Murmur a besoin du micro pour enregistrer vos notes vocales. Autorisez-le pour continuer.</string>
     <string name="ok">OK</string>
+    <string name="analysis_failed">Analyse impossible pour le moment. La note sera enregistrée sans résumé.</string>
+    <string name="analysis_failed_retry">Analyse impossible pour le moment. Réessayez plus tard.</string>
+    <string name="retry">Réessayer</string>
+    <string name="retrying">Analyse en cours…</string>
     <string name="sample_1_title">Révision du chapitre SQLite</string>
     <string name="sample_1_summary">Le cours présente SQLite comme une base de données légère intégrée à Android. Une clé primaire identifie chaque ligne et les requêtes SELECT, INSERT, UPDATE et DELETE suffisent pour l\'essentiel.</string>
     <string name="sample_1_points">SQLite est intégrée à Android\nChaque table a une clé primaire\nLes requêtes de base : SELECT, INSERT, UPDATE, DELETE\nRoom simplifie l\'accès aux données</string>

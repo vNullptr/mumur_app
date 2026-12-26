@@ -36,6 +36,9 @@ import androidx.core.view.WindowInsetsCompat;
 
 import com.emsi.murmur.data.AppDatabase;
 import com.emsi.murmur.data.Note;
+import com.android.volley.VolleyError;
+import com.emsi.murmur.network.AnalysisService;
+import com.emsi.murmur.network.NoteAnalysis;
 import com.emsi.murmur.ui.Categories;
 import com.emsi.murmur.ui.WaveformView;
 
@@ -62,6 +65,8 @@ public class RecordActivity extends AppCompatActivity {
         }
     };
 
+    private AnalysisService analysisService;
+    private NoteAnalysis analysis;
     private MediaRecorder recorder;
     private File audioFile;
     private boolean paused;
@@ -89,6 +94,7 @@ public class RecordActivity extends AppCompatActivity {
         setContentView(R.layout.activity_record);
         applySystemBarInsets();
         findViews();
+        analysisService = new AnalysisService(this);
         selectCategory(getIntent().getStringExtra(EXTRA_CATEGORY));
         findViewById(R.id.mic_button).setOnClickListener(view -> askPermissionThenRecord());
         pauseButton.setOnClickListener(view -> togglePause());
@@ -108,6 +114,7 @@ public class RecordActivity extends AppCompatActivity {
     protected void onDestroy() {
         super.onDestroy();
         handler.removeCallbacks(tick);
+        analysisService.cancel();
         stopPulse();
         if (!saved && audioFile != null) {
             audioFile.delete();
@@ -282,6 +289,19 @@ public class RecordActivity extends AppCompatActivity {
         recorder.release();
         recorder = null;
         durationMs = elapsedMs;
+        showState(analysingState);
+        analysisService.analyse(audioFile, this::onAnalysisSuccess, this::onAnalysisFailure);
+    }
+
+    private void onAnalysisSuccess(NoteAnalysis result) {
+        analysis = result;
+        titleField.setText(result.title);
+        selectCategory(result.category);
+        showState(reviewState);
+    }
+
+    private void onAnalysisFailure(VolleyError error) {
+        Toast.makeText(this, R.string.analysis_failed, Toast.LENGTH_LONG).show();
         showState(reviewState);
     }
 
@@ -301,9 +321,9 @@ public class RecordActivity extends AppCompatActivity {
         Note note = new Note();
         note.title = title.isEmpty() ? getString(R.string.untitled_note) : title;
         note.category = selectedCategory();
-        note.summary = "";
-        note.keyPoints = "";
-        note.transcript = "";
+        note.summary = analysis == null ? "" : analysis.summary;
+        note.keyPoints = analysis == null ? "" : analysis.keyPoints;
+        note.transcript = analysis == null ? "" : analysis.transcript;
         note.audioPath = audioFile.getAbsolutePath();
         note.durationMs = durationMs;
         note.createdAt = System.currentTimeMillis();

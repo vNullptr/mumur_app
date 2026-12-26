@@ -11,8 +11,10 @@ import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
+import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.activity.SystemBarStyle;
@@ -22,10 +24,15 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import com.android.volley.VolleyError;
 import com.emsi.murmur.data.AppDatabase;
 import com.emsi.murmur.data.Note;
 import com.emsi.murmur.data.NoteDao;
+import com.emsi.murmur.network.AnalysisService;
+import com.emsi.murmur.network.NoteAnalysis;
 import com.emsi.murmur.ui.Categories;
+
+import java.io.File;
 
 public class NoteDetailActivity extends AppCompatActivity {
 
@@ -33,6 +40,8 @@ public class NoteDetailActivity extends AppCompatActivity {
 
     private NoteDao noteDao;
     private Note note;
+    private AnalysisService analysisService;
+    private Button retryButton;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -44,6 +53,15 @@ public class NoteDetailActivity extends AppCompatActivity {
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         getSupportActionBar().setDisplayShowTitleEnabled(false);
         noteDao = AppDatabase.getInstance(this).noteDao();
+        analysisService = new AnalysisService(this);
+        retryButton = findViewById(R.id.retry_button);
+        retryButton.setOnClickListener(view -> retryAnalysis());
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        analysisService.cancel();
     }
 
     @Override
@@ -110,10 +128,40 @@ public class NoteDetailActivity extends AppCompatActivity {
         if (note.summary.isEmpty()) {
             summary.setText(R.string.summary_unavailable);
             summary.setTextColor(getColor(R.color.text_secondary));
+            retryButton.setVisibility(note.audioPath == null ? View.GONE : View.VISIBLE);
         } else {
+            retryButton.setVisibility(View.GONE);
             summary.setText(note.summary);
             summary.setTextColor(getColor(R.color.text_primary));
         }
+    }
+
+    private void retryAnalysis() {
+        retryButton.setEnabled(false);
+        retryButton.setText(R.string.retrying);
+        analysisService.analyse(new File(note.audioPath), this::onRetrySuccess, this::onRetryFailure);
+    }
+
+    private void onRetrySuccess(NoteAnalysis analysis) {
+        if (note.title.equals(getString(R.string.untitled_note))) {
+            note.title = analysis.title;
+        }
+        note.summary = analysis.summary;
+        note.keyPoints = analysis.keyPoints;
+        note.transcript = analysis.transcript;
+        noteDao.update(note);
+        resetRetryButton();
+        showNote();
+    }
+
+    private void onRetryFailure(VolleyError error) {
+        Toast.makeText(this, R.string.analysis_failed_retry, Toast.LENGTH_LONG).show();
+        resetRetryButton();
+    }
+
+    private void resetRetryButton() {
+        retryButton.setEnabled(true);
+        retryButton.setText(R.string.retry);
     }
 
     private void showKeyPoints() {

@@ -14,5 +14,6 @@
     <color name="category_meeting">#B794F6</color>
     <color name="category_idea">#F6C667</color>
     <color name="category_personal">#5FD3A6</color>
+    <color name="highlight">#99FF7A59</color>
     <color name="pulse">#33FF7A59</color>
 </resources>

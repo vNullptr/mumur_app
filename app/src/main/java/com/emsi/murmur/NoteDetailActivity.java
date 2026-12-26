@@ -79,6 +79,7 @@ public class NoteDetailActivity extends AppCompatActivity {
         retryButton = findViewById(R.id.retry_button);
         retryButton.setOnClickListener(view -> retryAnalysis());
         setupPlayerControls();
+        findViewById(R.id.transcript_button).setOnClickListener(view -> openTranscript());
         if (savedInstanceState != null) {
             playbackPosition = savedInstanceState.getInt(STATE_POSITION);
         }
@@ -228,6 +229,7 @@ public class NoteDetailActivity extends AppCompatActivity {
         ((TextView) findViewById(R.id.reminder)).setText(reminderText());
         showSummary();
         showKeyPoints();
+        findViewById(R.id.transcript_button).setVisibility(note.transcript.isEmpty() ? View.GONE : View.VISIBLE);
     }
 
     private String reminderText() {
@@ -290,6 +292,12 @@ public class NoteDetailActivity extends AppCompatActivity {
             ((TextView) row.findViewById(R.id.point_text)).setText(point);
             container.addView(row);
         }
+    }
+
+    private void openTranscript() {
+        Intent intent = new Intent(this, TranscriptActivity.class);
+        intent.putExtra(EXTRA_NOTE_ID, note.id);
+        startActivity(intent);
     }
 
     private void shareNote() {

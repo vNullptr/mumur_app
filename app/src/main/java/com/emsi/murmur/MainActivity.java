@@ -73,6 +73,10 @@ public class MainActivity extends AppCompatActivity {
 
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
+        if (item.getItemId() == R.id.action_new_note) {
+            openRecordScreen();
+            return true;
+        }
         if (item.getItemId() == R.id.action_about) {
             showAboutDialog();
             return true;
@@ -89,6 +93,7 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void setupList() {
+        findViewById(R.id.record_button).setOnClickListener(view -> openRecordScreen());
         adapter = new NoteAdapter(this, this::showRowMenu);
         ListView listView = findViewById(R.id.note_list);
         listView.setAdapter(adapter);
@@ -141,6 +146,12 @@ public class MainActivity extends AppCompatActivity {
     private void refreshList() {
         adapter.clear();
         adapter.addAll(noteDao.search(selectedCategory(), searchField.getText().toString()));
+    }
+
+    private void openRecordScreen() {
+        Intent intent = new Intent(this, RecordActivity.class);
+        intent.putExtra(RecordActivity.EXTRA_CATEGORY, selectedCategory());
+        startActivity(intent);
     }
 
     private void openNote(Note note) {

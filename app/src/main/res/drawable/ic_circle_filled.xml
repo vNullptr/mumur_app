@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+ Projet : Murmur
+ Fichier : ic_circle_filled.xml
+ Description : Rond noir plein du favori selectionne
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="22dp"
+    android:height="22dp"
+    android:viewportWidth="22"
+    android:viewportHeight="22">
+    <path
+        android:fillColor="@color/accent"
+        android:pathData="M11,1a10,10 0 1 0 0,20a10,10 0 1 0 0,-20z" />
+</vector>

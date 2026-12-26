@@ -2,27 +2,17 @@
 <!--
  Projet : Murmur
  Fichier : ic_logo.xml
- Description : Logo Murmur : deux trombones en miroir
+ Description : Logo Murmur : une onde sonore en un seul trait
 -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="32dp"
+    android:width="50dp"
     android:height="32dp"
-    android:viewportWidth="560"
-    android:viewportHeight="560">
-    <group>
-        <path
-            android:pathData="M 46,426 A 99,99 0 0 0 244,426 V 164 A 99,119 0 0 0 46,164 V 362 C 70,362 86,348 92,320 L 113,203 C 118,175 130,165 143,165 C 160,165 174,178 174,198 V 428"
-            android:strokeColor="@color/text_primary"
-            android:strokeLineCap="round"
-            android:strokeLineJoin="round"
-            android:strokeWidth="38" />
-    </group>
-    <group android:pivotX="280" android:scaleX="-1">
-        <path
-            android:pathData="M 46,426 A 99,99 0 0 0 244,426 V 164 A 99,119 0 0 0 46,164 V 362 C 70,362 86,348 92,320 L 113,203 C 118,175 130,165 143,165 C 160,165 174,178 174,198 V 428"
-            android:strokeColor="@color/text_primary"
-            android:strokeLineCap="round"
-            android:strokeLineJoin="round"
-            android:strokeWidth="38" />
-    </group>
+    android:viewportWidth="500"
+    android:viewportHeight="320">
+    <path
+        android:pathData="M16,208 L79,208 L100,147 L127,245 L152,70 L180,306 C195,218 215,61 272,61 C315,61 340,133 372,216 L419,158 L452,306 L484,14 L358,165 C335,190 325,203 313,236 C302,268 293,306 268,306 C242,306 226,263 224,208 L280,208"
+        android:strokeColor="@color/text_primary"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="20" />
 </vector>
